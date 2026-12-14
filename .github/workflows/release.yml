@@ -70,5 +70,5 @@ jobs:
       - name: publish release
         env:
           NPR_API_KEY: ${{ secrets.NPR_API_KEY }}
-          GRADLE_OPTS: '-Dorg.gradle.daemon=false'
+          GRADLE_OPTS: '-Dorg.gradle.daemon=false -Dorg.gradle.jvmargs="-Xmx4096m"'
         run: ./gradlew releasePlugin -x test -P version=${GITHUB_REF#refs/tags/} --stacktrace
